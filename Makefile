@@ -17,13 +17,11 @@ fclean:
 	rm -rf .venv
 
 lint:
-	@flake8 src/ --exclude=llm_sdk
-	@uv run mypy src/decoder.py src/models.py src/utils.py src/__main__.py --ignore-missing-imports --warn-return-any --warn-unused-ignores --disallow-untyped-defs --check-untyped-defs
 	uv run flake8 src/ --exclude=llm_sdk
-	uv run mypy src/decoder.py src/models.py src/utils.py src/__main__.py --warn-return-any --warn-unused-ignores
+	uv run mypy src/ --exclude llm_sdk --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
 
 lint-strict:
 	uv run flake8 src/ --exclude=llm_sdk
-	uv run mypy src/decoder.py src/models.py src/utils.py src/__main__.py --strict
+	uv run mypy src/ --exclude llm_sdk --strict
 
 .PHONY: all install run debug clean lint lint-strict
